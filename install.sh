@@ -3,7 +3,15 @@
 # reviewed bootstrap; a release can never supply or replace its own trust key.
 set -euo pipefail
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Bound in the reviewed source tree, never inherited from the environment.
+# A local build with no binding supports --doctor and offline installation.
+readonly RELEASE_REPOSITORY='1994qrq/donghuang-releases'
 fail() { echo "东皇钟：$*" >&2; exit 1; }
+release_repository() {
+  local LC_ALL=C owner=${RELEASE_REPOSITORY%%/*}
+  [[ $RELEASE_REPOSITORY =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9][A-Za-z0-9._-]{0,99}$ && $owner != *- && $owner != *--* && $RELEASE_REPOSITORY != *.git ]] || return 1
+  printf '%s\n' "https://github.com/$RELEASE_REPOSITORY"
+}
 trusted_command_paths() {
   local path mode
   for path in /usr /usr/bin /usr/local /usr/local/bin /usr/local/share /usr/local/share/donghuang-host; do
@@ -19,6 +27,11 @@ trusted_command_paths() {
   done
 }
 version_ok() { [[ $1 =~ ^v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$ ]]; }
+installed_version_ok() {
+  # The first public source installer used this exact local build ID. Accept it
+  # only as an installed baseline, never as a requested or signed release.
+  version_ok "$1" || [[ $1 == v0.2.0-local.1 ]]
+}
 older() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -1)" = "$1" ]; }
 fetch() { curl --disable --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 12 --max-time 240 --retry 2 --max-filesize "$3" -o "$2" "$1"; }
 python_runtime() {
@@ -84,6 +97,7 @@ diagnose_host() {
   echo "系统：$dh_name（ID=${dh_id:-未知} VERSION_ID=${dh_release:-未知}） / $dh_cpu"
   echo "服务管理器：$dh_init；安装依赖用的包管理器：${mgr:-未找到}"
   if [[ -n $reason ]]; then echo "不兼容：$reason"; return 2; fi
+  echo '日志保留由管理员决定。可用 journalctl --disk-usage 查看占用，再按回放和留证期限评估 SystemMaxUse；容量上限不代表每日写盘上限。'
   py=$(python_runtime) || py=''
   echo "系统路径中的 Python 3.10+：${py:-未找到}；nft：$(type -P nft || echo 未找到)"
   mapfile -t missing < <(runtime_packages)
@@ -115,7 +129,7 @@ packages() {
   esac || fail "系统软件源未能用 ${mgr##*/} 安装：$*。请检查上方包管理器的错误；安装器不会更换软件源或替换系统 Python。"
 }
 install_main() {
-  local repo=https://github.com/1994qrq/donghuang-releases requested=latest port=18083 chosen=false repair=false check=false sync=false
+  local repo requested=latest port=18083 chosen=false repair=false check=false sync=false
   local share=/usr/local/share/donghuang-host binary=/usr/local/bin/donghuang-host cli=/usr/local/bin/donghuang
   local family arch dh_os dh_id dh_name dh_release dh_cpu dh_systemd dh_init reason
   if [[ $# = 1 && $1 = --doctor ]]; then diagnose_host; return; fi
@@ -129,12 +143,13 @@ install_main() {
   read_platform
   if ! $check; then reason=$(platform_reason); [[ -z $reason ]] || fail "$reason"; fi
   [[ $dh_os = Linux && -n $arch ]] || fail '仅提供 Linux x86_64 和 ARM64 安装包'
+  repo=$(release_repository) || fail '此构建未绑定签名下载仓。请按部署文档使用已核实的本地包。No release repository configured; use a verified local archive.'
   [ "$(id -u)" = 0 ] || fail '请使用 sudo bash 运行安装器；已是 root 时可省略 sudo'
   trusted_command_paths
   local installed='' actual workroot=/var/tmp
   if [ -e "$binary" ] || [ -e "$share/VERSION" ]; then
     [ ! -L "$binary" ] && [ -f "$share/VERSION" ] || fail '已有安装不完整，请先核对版本文件及程序路径'
-    installed=$(cat "$share/VERSION"); version_ok "$installed" || fail '原版本标记异常，未覆盖'
+    installed=$(cat "$share/VERSION"); installed_version_ok "$installed" || fail '原版本标记异常，未覆盖'
     $chosen && fail '已有安装请使用 sudo donghuang port 修改端口'
   fi
   if [ -L /usr/bin/donghuang ] || { [ -e /usr/bin/donghuang ] && { [ ! -f /usr/bin/donghuang ] || ! cmp -s /usr/bin/donghuang <(printf '#!/bin/sh\n# Donghuang system command\nexec /usr/local/bin/donghuang "$@"\n'); }; }; then fail '/usr/bin/donghuang 已由其他程序使用，未覆盖'; fi
@@ -172,9 +187,9 @@ KEY
   if ! command -v openssl >/dev/null; then if $check || $sync; then fail '签名检查需要系统 openssl；未安装依赖'; fi; packages openssl; fi
   openssl dgst -sha256 -verify "$work/key.pem" -signature "$work/CHANNEL.sig" "$work/CHANNEL" >/dev/null || fail '发布签名无效，未安装'
   [ "$(wc -l < "$work/CHANNEL")" -eq 3 ] || fail '发布清单格式错误'
-  mapfile -t lines < "$work/CHANNEL"; version=${lines[0]}; version_ok "$version" && ! older "$version" v0.1.62 || fail '版本低于公开发行下限'
+  mapfile -t lines < "$work/CHANNEL"; version=${lines[0]}; version_ok "$version" && ! older "$version" v0.2.0 || fail '版本低于公开发行下限'
   [ "$requested" = latest ] || [ "$requested" = "$version" ] || fail '固定版本与签名不符'
-  [ -z "$installed" ] || ! older "$version" "$installed" || fail '不允许自动降级，请使用本机备份恢复流程'
+  [ -z "$installed" ] || ! older "$version" "${installed%-local.1}" || fail '不允许自动降级，请使用本机备份恢复流程'
   for v in 1 2; do
     read -r name hash size manifest_hash extra <<< "${lines[v]}"
     [[ $name = "$([ "$v" = 1 ] && echo amd64 || echo arm64)" && $hash =~ ^[0-9a-f]{64}$ && $manifest_hash =~ ^[0-9a-f]{64}$ && $size =~ ^[1-9][0-9]{0,8}$ && -z ${extra:-} ]] && ((size <= 134217728)) || fail '签名清单字段无效'
@@ -208,7 +223,7 @@ PY
     echo "CHANNEL $version $actual $arch"; return 0
   fi
   packages "${missing[@]}"; py=$(python_runtime) || fail '系统软件源未提供 Python 3.10+；请并行安装受支持的 Python 后重试，无需替换系统 Python'
-  "$py" -I - "$work" "$archive" "$arch" "$version" <<'PY'
+  "$py" -I - "$work" "$archive" "$arch" "$version" "$RELEASE_REPOSITORY" <<'PY'
 import os, pathlib, re, sys, tarfile, shutil
 root=pathlib.Path(sys.argv[1]); prefix='donghuang-host-linux-'+sys.argv[3]; dest=root/prefix; dest.mkdir(mode=0o700); total=0; seen=set()
 with tarfile.open(root/sys.argv[2], 'r|gz') as tar:
@@ -219,6 +234,8 @@ with tarfile.open(root/sys.argv[2], 'r|gz') as tar:
         with tar.extractfile(m) as src,(dest/name).open('xb') as out:shutil.copyfileobj(src,out)
         (dest/name).chmod(0o700 if name in ('install.sh','donghuang-host') else 0o600)
 if (dest/'VERSION').read_text().strip()!=sys.argv[4] or (dest/'ARCH').read_text().strip()!=sys.argv[3]: sys.exit('发行包版本或架构不符')
+binding=re.findall(r"(?m)^readonly RELEASE_REPOSITORY='([^']*)'$",(dest/'bootstrap.sh').read_text())
+if binding != [sys.argv[5]]:sys.exit('发行包下载仓与已核实的安装入口不一致')
 rows=(dest/'SHA256SUMS').read_text().splitlines(); names=[]
 for row in rows:
     m=re.fullmatch(r'[0-9a-f]{64} [ *]([a-zA-Z0-9][a-zA-Z0-9._-]{0,80})',row)
@@ -238,7 +255,9 @@ PY
     "$cli" status
   else
     bash "$pkg/install.sh" --port "$port"
-    install -m 0644 /dev/null "$share/public-channel"
   fi
+  # The reviewed entry may also be used to migrate an existing local install.
+  # Publish this marker only after the signed package was installed successfully.
+  install -m 0644 /dev/null "$share/public-channel"
 }
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then install_main "$@"; fi

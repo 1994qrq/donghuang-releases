@@ -1,16 +1,28 @@
-# 东皇钟 · Linux 主机安全
+# 东皇钟 · Donghuang for Linux
 
-[下载当前稳定版](https://github.com/1994qrq/donghuang-releases/releases/latest) · [实测系统和安装占用](COMPATIBILITY.md)
+[官网 / Website](https://safe.anyroute.top/) · [v0.2.0](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.0) · [对应源码 / Source](https://github.com/1994qrq/donghuang-host/tree/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718) · [兼容性 / Compatibility](COMPATIBILITY.md)
 
-在 Linux 服务器的 SSH 终端安装。安装器识别发行版和 CPU，只下载对应的官方包。服务器不需要 GitHub 账号、Docker、Go 或 Node.js。
+**一键安装 / Install with Bash** · Linux amd64 / arm64 · systemd 235+ · Python 3.10+ · nftables
+
+在服务器的 Bash 终端执行，需 curl、sha256sum 和管理员权限。安装器验证签名清单，只下载当前架构的包。安装会部署系统服务、特权助手与网络规则。请先保留备用登录通道。
+
+Run in a Bash terminal with curl, sha256sum and root or sudo. Keep a recovery login open. The installer checks the signed manifest, downloads the matching architecture and sets up system services, privileged helpers and network rules. You do not need GitHub credentials, Docker, Go or Node.js.
 
 ```bash
-curl -fsSLo donghuang-install.sh https://raw.githubusercontent.com/1994qrq/donghuang-releases/main/install.sh && sudo bash donghuang-install.sh
+(set -eu; f=$(mktemp); trap 'rm -f -- "$f"' EXIT; curl -qfsS --proto '=https' https://safe.anyroute.top/install.sh -o "$f"; echo "664fadc85b63da30d5e09ee3e660ecc0a47c4c6c863ac9573c1a06c3d2a9b875  $f" | sha256sum -c -; if [ "$(id -u)" = 0 ]; then bash "$f"; else sudo bash "$f"; fi)
 ```
 
-请在自己的主目录运行；在 root 终端可省略 `sudo`。想先检查可用版本，在命令末尾加 `--check`。要指定首次端口，例如加 `--port 28083`。固定本版可用 `--version v0.1.67`。每个发布页也提供固定到 Git commit 的安装命令。安装器内置 P-256 公钥，核验签名后才使用程序包；公钥 SHA-256（DER SPKI）是 `9d6b42d855aa64bcc61d49c34dbe206ecc425472ceb868b6ac7074c9cd373a95`。签名公钥更换时需要重新获取官方入口，离线保存的旧入口不会自行获得吊销信息。
+The command pins the installer, which follows the latest signed stable channel. Compare its SHA-256 with `664fadc85b63da30d5e09ee3e660ecc0a47c4c6c863ac9573c1a06c3d2a9b875` from a trusted copy of the source. You can also [verify a specific release offline](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/README.md). Start in observe mode, then access the loopback console over SSH. Switch languages at sign-in or in the top bar. Raw evidence, AI replies and server messages may remain in their original language.
 
-**先看本机能否安装：** 下载最新的 `donghuang-install.sh` 后运行 `bash donghuang-install.sh --doctor`。诊断本身不联网、不安装、不需要 `sudo`；会显示发行版、CPU、正在运行的 systemd 版本、包管理器以及当前能否满足基础依赖。退出码 0 表示基础条件齐全，2 表示平台不兼容，3 表示仍有依赖要补。`--check` 是检查签名发行版本，不代表本机已通过安装预检。
+**Updates and recovery.** Review the version menu, wait for active tasks to finish and confirm installation. Check free space for the archive, backups and rollback. Users of the local `v0.2.0-local.1` build can switch to the signed channel with the installer above. Use [operator instructions](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/CUSTOMER.md) for service management, recovery and removal. Use the new installer for older ARM systems. Check the target version’s history limits before downgrading.
+
+**Licence.** Project code in v0.2.0 is [AGPL-3.0-only](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/LICENSE). [Third-party notices](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/THIRD_PARTY_NOTICES) · [Source and issues](https://github.com/1994qrq/donghuang-host) · [Security policy](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/SECURITY.md).
+
+## 安装、管理与恢复
+
+上述命令固定安装入口的摘要，默认获取最新签名稳定版。下载本仓库的 `install.sh` 并核对摘要后，可运行 `sudo bash install.sh --check` 查询签名版本。首次安装可指定 `--port 28083`，固定本版用 `--version v0.2.0`。从 `v0.2.0-local.1` 可通过上述命令切换到签名频道。登录页与控制台顶栏均可切换中英文。旧 ARM 安装请使用新入口。
+
+**先看本机能否安装：** 下载最新的 `install.sh` 后运行 `bash install.sh --doctor`。诊断本身不联网、不安装、不需要 `sudo`；会显示发行版、CPU、正在运行的 systemd 版本、包管理器以及当前能否满足基础依赖。退出码 0 表示基础条件齐全，2 表示平台不兼容，3 表示仍有依赖要补。`--check` 是检查签名发行版本，不代表本机已通过安装预检。
 
 **CentOS Linux 7 不受支持。** 它通常运行 systemd 219，而主服务使用的 `StateDirectory=` 需要 systemd 235 或更新版本。安装 `dnf`、把 `yum` 链接成 `dnf` 或退出 Conda 都不能解决。建议新建 Rocky Linux 9 或 Ubuntu 24.04 主机，在迁移业务时再安装防护；装在另一台机器不能代替对原主机的保护。在受支持的现代 RPM 系统上，只有缺依赖时才需要 `dnf` 或 `yum`；安装器不会添加软件源或替换系统 Python。使用 `yum` 补依赖不代表可以用它执行自动软件包修复。
 

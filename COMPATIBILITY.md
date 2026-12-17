@@ -1,4 +1,12 @@
-# Linux 安装兼容性
+# Linux · Compatibility / 安装兼容性
+
+## v0.2.0
+
+[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/README.zh-CN.md)
+
+Linux amd64 and arm64. Build targets do not establish support for every kernel. Preflight with `bash install.sh --doctor`. For older releases, use the new installer and verify backup space and history limits first. Results below refer only to their labelled versions.
+
+支持构建 Linux amd64 和 arm64。请先运行 `bash install.sh --doctor` 检查实际环境。旧版升级请使用新版入口，核对备份空间与历史记录容量。以下为对应旧版本的历史实测记录。
 
 ## v0.1.67：签名包安装、升级和旧告警保留
 
