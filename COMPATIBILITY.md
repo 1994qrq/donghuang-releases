@@ -1,12 +1,16 @@
 # Linux · Compatibility / 安装兼容性
 
-## v0.2.1
+## v0.2.2
 
-[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/deploy/linux/README.zh-CN.md)
+[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/59395f15623666b252b1ac3c73f233d837e39bb5/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/59395f15623666b252b1ac3c73f233d837e39bb5/deploy/linux/README.zh-CN.md)
 
 Linux amd64 and arm64. Build targets do not establish support for every kernel. Preflight with `bash install.sh --doctor`. For older releases, use the new installer and verify backup space and history limits first. Results below refer only to their labelled versions.
 
 支持构建 Linux amd64 和 arm64。请先运行 `bash install.sh --doctor` 检查实际环境。旧版升级请使用新版入口，核对备份空间与历史记录容量。以下为对应旧版本的历史实测记录。
+
+The audit helper checks scoped IPv4 and IPv6 rules on the running kernel. A rejected or incomplete pair falls back to broad coverage where available. Check Unix socket volume and audit loss.
+
+审计助手在当前内核核对 IPv4、IPv6 限定规则。不能完整装载或回读时尝试恢复宽规则，请检查 Unix socket 记录量和审计丢失数。
 
 ## v0.1.67：签名包安装、升级和旧告警保留
 
