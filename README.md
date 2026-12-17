@@ -1,6 +1,10 @@
 # 东皇钟 · Donghuang for Linux
 
-[官网 / Website](https://safe.anyroute.top/) · [v0.2.0](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.0) · [对应源码 / Source](https://github.com/1994qrq/donghuang-host/tree/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718) · [兼容性 / Compatibility](COMPATIBILITY.md)
+[官网 / Website](https://safe.anyroute.top/) · [v0.2.1](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.1) · [对应源码 / Source](https://github.com/1994qrq/donghuang-host/tree/3fada529ec3e561ccde47ed488787afe20f2d644) · [兼容性 / Compatibility](COMPATIBILITY.md)
+
+**v0.2.1** · 旧整机授权停止生效，需在 root 交互终端重新核对。重启服务、处置容器需要管理员单独决定。请另行检查独立紧急停服开关与业务范围授权。
+
+Earlier host-wide grants are no longer accepted. Re-authorise from a trusted root terminal. Container actions and service restarts require individual approval. Review emergency stops and scoped grants separately.
 
 **一键安装 / Install with Bash** · Linux amd64 / arm64 · systemd 235+ · Python 3.10+ · nftables
 
@@ -9,18 +13,18 @@
 Run in a Bash terminal with curl, sha256sum and root or sudo. Keep a recovery login open. The installer checks the signed manifest, downloads the matching architecture and sets up system services, privileged helpers and network rules. You do not need GitHub credentials, Docker, Go or Node.js.
 
 ```bash
-(set -eu; f=$(mktemp); trap 'rm -f -- "$f"' EXIT; curl -qfsS --proto '=https' https://safe.anyroute.top/install.sh -o "$f"; echo "664fadc85b63da30d5e09ee3e660ecc0a47c4c6c863ac9573c1a06c3d2a9b875  $f" | sha256sum -c -; if [ "$(id -u)" = 0 ]; then bash "$f"; else sudo bash "$f"; fi)
+(set -eu; f=$(mktemp); trap 'rm -f -- "$f"' EXIT; curl -qfsS --proto '=https' https://safe.anyroute.top/install.sh -o "$f"; echo "2b0ba53a1347861195d62d8923007fd73ee51c0f7a2ae48525f35478476535e6  $f" | sha256sum -c -; if [ "$(id -u)" = 0 ]; then bash "$f"; else sudo bash "$f"; fi)
 ```
 
-The command pins the installer, which follows the latest signed stable channel. Compare its SHA-256 with `664fadc85b63da30d5e09ee3e660ecc0a47c4c6c863ac9573c1a06c3d2a9b875` from a trusted copy of the source. You can also [verify a specific release offline](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/README.md). Start in observe mode, then access the loopback console over SSH. Switch languages at sign-in or in the top bar. Raw evidence, AI replies and server messages may remain in their original language.
+The command pins the installer, which follows the latest signed stable channel. Compare its SHA-256 with `2b0ba53a1347861195d62d8923007fd73ee51c0f7a2ae48525f35478476535e6` from a trusted copy of the source. You can also [verify a specific release offline](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/deploy/linux/README.md). Start in observe mode, then access the loopback console over SSH. Switch languages at sign-in or in the top bar. Raw evidence, AI replies and server messages may remain in their original language.
 
-**Updates and recovery.** Review the version menu, wait for active tasks to finish and confirm installation. Check free space for the archive, backups and rollback. Users of the local `v0.2.0-local.1` build can switch to the signed channel with the installer above. Use [operator instructions](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/CUSTOMER.md) for service management, recovery and removal. Use the new installer for older ARM systems. Check the target version’s history limits before downgrading.
+**Updates and recovery.** Review the version menu, wait for active tasks to finish and confirm installation. Check free space for the archive, backups and rollback. Users of the local `v0.2.0-local.1` / `v0.2.1-local.1` build can switch to the signed channel with the installer above. Use [operator instructions](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/deploy/linux/CUSTOMER.md) for service management, recovery and removal. Use the new installer for older ARM systems. Check the target version’s history limits before downgrading.
 
-**Licence.** Project code in v0.2.0 is [AGPL-3.0-only](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/LICENSE). [Third-party notices](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/THIRD_PARTY_NOTICES) · [Source and issues](https://github.com/1994qrq/donghuang-host) · [Security policy](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/SECURITY.md).
+**Licence.** Project code in v0.2.1 is [AGPL-3.0-only](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/LICENSE). [Third-party notices](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/THIRD_PARTY_NOTICES) · [Source and issues](https://github.com/1994qrq/donghuang-host) · [Security policy](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/SECURITY.md).
 
 ## 安装、管理与恢复
 
-上述命令固定安装入口的摘要，默认获取最新签名稳定版。下载本仓库的 `install.sh` 并核对摘要后，可运行 `sudo bash install.sh --check` 查询签名版本。首次安装可指定 `--port 28083`，固定本版用 `--version v0.2.0`。从 `v0.2.0-local.1` 可通过上述命令切换到签名频道。登录页与控制台顶栏均可切换中英文。旧 ARM 安装请使用新入口。
+上述命令固定安装入口的摘要，默认获取最新签名稳定版。下载本仓库的 `install.sh` 并核对摘要后，可运行 `sudo bash install.sh --check` 查询签名版本。首次安装可指定 `--port 28083`，固定本版用 `--version v0.2.1`。从 `v0.2.0-local.1` / `v0.2.1-local.1` 可通过上述命令切换到签名频道。登录页与控制台顶栏均可切换中英文。旧 ARM 安装请使用新入口。
 
 **先看本机能否安装：** 下载最新的 `install.sh` 后运行 `bash install.sh --doctor`。诊断本身不联网、不安装、不需要 `sudo`；会显示发行版、CPU、正在运行的 systemd 版本、包管理器以及当前能否满足基础依赖。退出码 0 表示基础条件齐全，2 表示平台不兼容，3 表示仍有依赖要补。`--check` 是检查签名发行版本，不代表本机已通过安装预检。
 

@@ -1,8 +1,8 @@
 # Linux · Compatibility / 安装兼容性
 
-## v0.2.0
+## v0.2.1
 
-[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/d50a0f5cac3e35eb3a49365cd36cc38a6fd19718/deploy/linux/README.zh-CN.md)
+[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/3fada529ec3e561ccde47ed488787afe20f2d644/deploy/linux/README.zh-CN.md)
 
 Linux amd64 and arm64. Build targets do not establish support for every kernel. Preflight with `bash install.sh --doctor`. For older releases, use the new installer and verify backup space and history limits first. Results below refer only to their labelled versions.
 
