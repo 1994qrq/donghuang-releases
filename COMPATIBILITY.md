@@ -1,12 +1,16 @@
 # Linux · Compatibility / 安装兼容性
 
-## v0.2.2
+## v0.2.3
 
-[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/59395f15623666b252b1ac3c73f233d837e39bb5/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/59395f15623666b252b1ac3c73f233d837e39bb5/deploy/linux/README.zh-CN.md)
+[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/deploy/linux/README.zh-CN.md)
 
 Linux amd64 and arm64. Build targets do not establish support for every kernel. Preflight with `bash install.sh --doctor`. For older releases, use the new installer and verify backup space and history limits first. Results below refer only to their labelled versions.
 
 支持构建 Linux amd64 和 arm64。请先运行 `bash install.sh --doctor` 检查实际环境。旧版升级请使用新版入口，核对备份空间与历史记录容量。以下为对应旧版本的历史实测记录。
+
+Tested for v0.2.3 in isolated virtual machines: Ubuntu 24.04 (4 GB), Ubuntu 22.04 (1 GB) and Debian 12 (2 GB) on x86_64, and Debian 12 on emulated arm64. The x86_64 upgrade from v0.2.2 was rolled back with the newer state kept and then repeated. On Ubuntu 24.04 the journal does not receive audit records until `sudo donghuang enable-audit` is run.
+
+v0.2.3 在隔离虚拟机中测试过：x86_64 上的 Ubuntu 24.04（4 GB）、Ubuntu 22.04（1 GB）、Debian 12（2 GB），以及模拟 arm64 的 Debian 12。在 x86_64 上从 v0.2.2 升级后，保留新状态回滚，再次升级。Ubuntu 24.04 的系统日志默认不接收审计记录，运行 `sudo donghuang enable-audit` 后才会接收。
 
 The audit helper checks scoped IPv4 and IPv6 rules on the running kernel. A rejected or incomplete pair falls back to broad coverage where available. Check Unix socket volume and audit loss.
 
