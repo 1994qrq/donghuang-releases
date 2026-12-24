@@ -1,12 +1,12 @@
 # 东皇钟 · Donghuang for Linux
 
-[官网 / Website](https://safe.anyroute.top/) · [v0.2.3](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.3) · [对应源码 / Source](https://github.com/1994qrq/donghuang-host/tree/ed0ef91474f4e4394dc8919caa33137a6aeaf33a) · [兼容性 / Compatibility](COMPATIBILITY.md)
+[官网 / Website](https://safe.anyroute.top/) · [v0.2.4](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.4) · [对应源码 / Source](https://github.com/1994qrq/donghuang-host/tree/cd3371589ef40c5a3861011c98661eac7748db4f) · [兼容性 / Compatibility](COMPATIBILITY.md)
 
-**v0.2.3** · 网站会写 PHP 缓存文件，或者系统是 Ubuntu 24.04，建议升级。旧版本在记录同一个缓存文件反复改写时，可能写出几百 GB 数据；也可能在一条审计记录都没收到时，仍显示审计活跃。升级后运行 `sudo donghuang doctor` 查看记录是否送达，没有送达时用 `sudo donghuang enable-audit` 打开接收。暂停自主运行不会关闭紧急停服。
+**v0.2.4** · 使用阿里云 Linux、宝塔面板或 PHP 网站，建议升级。旧版本在这类主机上可能把大量已修复公告逐条列出、漏报网站上的登录猜测和网站里启动的程序，并在较新的内核更新源上丢失内核核对。新版本还提供完整的英文界面，以及大版本升级后的重启和旧内核处理说明。
 
-Upgrade if your sites write PHP cache files, or if you run Ubuntu 24.04. Earlier versions could write hundreds of gigabytes while recording the same cache rewrite, and could report auditing as active when no audit record arrived. After upgrading, `sudo donghuang doctor` shows whether records arrive. If they do not, run `sudo donghuang enable-audit`. Pausing autonomy leaves emergency stops enabled.
+Upgrade if you run Alibaba Cloud Linux, BT Panel or PHP sites. Earlier versions could list many already fixed advisories one by one, miss login guessing on sites and programs started by sites, and lose kernel checks as the distribution's update index grows. This version also adds a complete English console, and explains reboots and old kernels after major upgrades.
 
-[全部改动和已知限制](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/docs/RELEASES.zh-CN.md) · [All changes and known limits](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/docs/RELEASES.md)
+[全部改动和已知限制](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/docs/RELEASES.zh-CN.md) · [All changes and known limits](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/docs/RELEASES.md)
 
 **一键安装 / Install with Bash** · Linux amd64 / arm64 · systemd 235+ · Python 3.10+ · nftables
 
@@ -18,15 +18,15 @@ Run in a Bash terminal with curl, sha256sum and root or sudo. Keep a recovery lo
 (set -eu; f=$(mktemp); trap 'rm -f -- "$f"' EXIT; curl -qfsS --proto '=https' https://safe.anyroute.top/install.sh -o "$f"; echo "516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8  $f" | sha256sum -c -; if [ "$(id -u)" = 0 ]; then bash "$f"; else sudo bash "$f"; fi)
 ```
 
-The command pins the installer, which follows the latest signed stable channel. Compare its SHA-256 with `516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8` from a trusted copy of the source. You can also [verify a specific release offline](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/deploy/linux/README.md). Start in observe mode, then access the loopback console over SSH. Switch languages at sign-in or in the top bar. Raw evidence, AI replies and server messages may remain in their original language.
+The command pins the installer, which follows the latest signed stable channel. Compare its SHA-256 with `516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8` from a trusted copy of the source. You can also [verify a specific release offline](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/README.md). Start in observe mode, then access the loopback console over SSH. Switch languages at sign-in or in the top bar. Raw evidence, AI replies and server messages may remain in their original language.
 
-**Updates and recovery.** Review the version menu, wait for active tasks to finish and confirm installation. Check free space for the archive, backups and rollback. Users of a `vX.Y.Z-local.1` build at or below the signed version can switch to the signed channel with the installer above. Use [operator instructions](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/deploy/linux/CUSTOMER.md) for service management, recovery and removal. Use the new installer for older ARM systems. Check the target version’s history limits before downgrading.
+**Updates and recovery.** Review the version menu, wait for active tasks to finish and confirm installation. Check free space for the archive, backups and rollback. Users of a `vX.Y.Z-local.1` build at or below the signed version can switch to the signed channel with the installer above. Use [operator instructions](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/CUSTOMER.md) for service management, recovery and removal. Use the new installer for older ARM systems. Check the target version’s history limits before downgrading.
 
-**Licence.** Project code in v0.2.3 is [AGPL-3.0-only](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/LICENSE). [Third-party notices](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/THIRD_PARTY_NOTICES) · [Source and issues](https://github.com/1994qrq/donghuang-host) · [Security policy](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/SECURITY.md).
+**Licence.** Project code in v0.2.4 is [AGPL-3.0-only](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/LICENSE). [Third-party notices](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/THIRD_PARTY_NOTICES) · [Source and issues](https://github.com/1994qrq/donghuang-host) · [Security policy](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/SECURITY.md).
 
 ## 安装、管理与恢复
 
-上述命令固定安装入口的摘要，默认获取最新签名稳定版。下载本仓库的 `install.sh` 并核对摘要后，可运行 `sudo bash install.sh --check` 查询签名版本。首次安装可指定 `--port 28083`，固定本版用 `--version v0.2.3`。从 `vX.Y.Z-local.1` 可通过上述命令切换到签名频道。登录页与控制台顶栏均可切换中英文。旧 ARM 安装请使用新入口。
+上述命令固定安装入口的摘要，默认获取最新签名稳定版。下载本仓库的 `install.sh` 并核对摘要后，可运行 `sudo bash install.sh --check` 查询签名版本。首次安装可指定 `--port 28083`，固定本版用 `--version v0.2.4`。从 `vX.Y.Z-local.1` 可通过上述命令切换到签名频道。登录页与控制台顶栏均可切换中英文。旧 ARM 安装请使用新入口。
 
 **先看本机能否安装：** 下载最新的 `install.sh` 后运行 `bash install.sh --doctor`。诊断本身不联网、不安装、不需要 `sudo`；会显示发行版、CPU、正在运行的 systemd 版本、包管理器以及当前能否满足基础依赖。退出码 0 表示基础条件齐全，2 表示平台不兼容，3 表示仍有依赖要补。`--check` 是检查签名发行版本，不代表本机已通过安装预检。
 

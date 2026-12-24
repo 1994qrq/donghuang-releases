@@ -1,8 +1,8 @@
 # Linux · Compatibility / 安装兼容性
 
-## v0.2.3
+## v0.2.4
 
-[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/ed0ef91474f4e4394dc8919caa33137a6aeaf33a/deploy/linux/README.zh-CN.md)
+[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/README.zh-CN.md)
 
 Linux amd64 and arm64. Build targets do not establish support for every kernel. Preflight with `bash install.sh --doctor`. For older releases, use the new installer and verify backup space and history limits first. Results below refer only to their labelled versions.
 
@@ -11,6 +11,10 @@ Linux amd64 and arm64. Build targets do not establish support for every kernel. 
 Tested for v0.2.3 in isolated virtual machines: Ubuntu 24.04 (4 GB), Ubuntu 22.04 (1 GB) and Debian 12 (2 GB) on x86_64, and Debian 12 on emulated arm64. The x86_64 upgrade from v0.2.2 was rolled back with the newer state kept and then repeated. On Ubuntu 24.04 the journal does not receive audit records until `sudo donghuang enable-audit` is run.
 
 v0.2.3 在隔离虚拟机中测试过：x86_64 上的 Ubuntu 24.04（4 GB）、Ubuntu 22.04（1 GB）、Debian 12（2 GB），以及模拟 arm64 的 Debian 12。在 x86_64 上从 v0.2.2 升级后，保留新状态回滚，再次升级。Ubuntu 24.04 的系统日志默认不接收审计记录，运行 `sudo donghuang enable-audit` 后才会接收。
+
+Tested for v0.2.4 in isolated virtual machines: Alibaba Cloud Linux 3 with BT Panel (nginx, MySQL, PHP and WordPress), Ubuntu 22.04 (1 GB), Ubuntu 24.04 (4 GB) and Debian 12 (2 GB) on x86_64. The upgrade from v0.2.3 was rolled back with the newer state kept and then repeated. On Alibaba Cloud Linux 3 a full uninstall, a fresh install and an install immediately after uninstall were also tested. The arm64 package was cross-built and its contents and signature were verified; it was not started on an ARM64 machine for this version.
+
+v0.2.4 在隔离虚拟机中测试过：装有宝塔面板（nginx、MySQL、PHP 与 WordPress）的阿里云 Linux 3，x86_64 上的 Ubuntu 22.04（1 GB）、Ubuntu 24.04（4 GB）、Debian 12（2 GB）。从 v0.2.3 升级后，保留新状态回滚，再次升级。在阿里云 Linux 3 上还测试了完整卸载、重新安装，以及卸载后立即安装。arm64 包为交叉构建并核对了包内容与签名，本版本未在 ARM64 机器上启动测试。
 
 The audit helper checks scoped IPv4 and IPv6 rules on the running kernel. A rejected or incomplete pair falls back to broad coverage where available. Check Unix socket volume and audit loss.
 
