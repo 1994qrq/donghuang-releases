@@ -1,67 +1,53 @@
-# 东皇钟 · Donghuang for Linux
+# 东皇钟 · Donghuang · 下载
 
-[官网 / Website](https://safe.anyroute.top/) · [v0.2.4](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.4) · [对应源码 / Source](https://github.com/1994qrq/donghuang-host/tree/cd3371589ef40c5a3861011c98661eac7748db4f) · [兼容性 / Compatibility](COMPATIBILITY.md)
+[简体中文](#简体中文) · [English](#english)
 
-**v0.2.4** · 使用阿里云 Linux、宝塔面板或 PHP 网站，建议升级。旧版本在这类主机上可能把大量已修复公告逐条列出、漏报网站上的登录猜测和网站里启动的程序，并在较新的内核更新源上丢失内核核对。新版本还提供完整的英文界面，以及大版本升级后的重启和旧内核处理说明。
+## 简体中文
 
-Upgrade if you run Alibaba Cloud Linux, BT Panel or PHP sites. Earlier versions could list many already fixed advisories one by one, miss login guessing on sites and programs started by sites, and lose kernel checks as the distribution's update index grows. This version also adds a complete English console, and explains reboots and old kernels after major upgrades.
+这里放东皇钟的安装包。想了解它是什么、怎么用，请看[源码仓库](https://github.com/1994qrq/donghuang-host)和[官网](https://safe.anyroute.top/)。
 
-[全部改动和已知限制](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/docs/RELEASES.zh-CN.md) · [All changes and known limits](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/docs/RELEASES.md)
+最新版本是 [v0.2.5](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.5)。[这一版改了什么](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/docs/RELEASES.zh-CN.md)
 
-**一键安装 / Install with Bash** · Linux amd64 / arm64 · systemd 235+ · Python 3.10+ · nftables
-
-在服务器的 Bash 终端执行，需 curl、sha256sum 和管理员权限。安装器验证签名清单，只下载当前架构的包。安装会部署系统服务、特权助手与网络规则。请先保留备用登录通道。
-
-Run in a Bash terminal with curl, sha256sum and root or sudo. Keep a recovery login open. The installer checks the signed manifest, downloads the matching architecture and sets up system services, privileged helpers and network rules. You do not need GitHub credentials, Docker, Go or Node.js.
+在服务器上用 Bash 安装：
 
 ```bash
 (set -eu; f=$(mktemp); trap 'rm -f -- "$f"' EXIT; curl -qfsS --proto '=https' https://safe.anyroute.top/install.sh -o "$f"; echo "516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8  $f" | sha256sum -c -; if [ "$(id -u)" = 0 ]; then bash "$f"; else sudo bash "$f"; fi)
 ```
 
-The command pins the installer, which follows the latest signed stable channel. Compare its SHA-256 with `516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8` from a trusted copy of the source. You can also [verify a specific release offline](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/README.md). Start in observe mode, then access the loopback console over SSH. Switch languages at sign-in or in the top bar. Raw evidence, AI replies and server messages may remain in their original language.
+安装前先另开一个 SSH 窗口留着。命令会核对安装脚本的 SHA-256，脚本再核对安装包的签名，然后装上最新的正式版。支持 amd64 和 arm64，需要 systemd 235 以上、Python 3.10 以上和 nftables。CentOS 7 装不了。
 
-**Updates and recovery.** Review the version menu, wait for active tasks to finish and confirm installation. Check free space for the archive, backups and rollback. Users of a `vX.Y.Z-local.1` build at or below the signed version can switch to the signed channel with the installer above. Use [operator instructions](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/CUSTOMER.md) for service management, recovery and removal. Use the new installer for older ARM systems. Check the target version’s history limits before downgrading.
+已经装过的，在控制台的「版本与更新」里升级，或者运行 `sudo donghuang update`。
 
-**Licence.** Project code in v0.2.4 is [AGPL-3.0-only](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/LICENSE). [Third-party notices](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/THIRD_PARTY_NOTICES) · [Source and issues](https://github.com/1994qrq/donghuang-host) · [Security policy](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/SECURITY.md).
+- 不能上网、想装指定版本、想自己验签、升级、回滚、卸载：[安装说明](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/deploy/linux/README.zh-CN.md)
+- 打不开控制台、看不到告警：[常见问题](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/docs/OPERATIONS.zh-CN.md)
+- 在哪些系统上测试过：[测试记录](COMPATIBILITY.md)
+- 提问题：[Issues](https://github.com/1994qrq/donghuang-host/issues) · 报告安全漏洞：[私下联系](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/SECURITY.zh-CN.md)
 
-## 安装、管理与恢复
+安装脚本也可以从这个仓库下载 `install.sh`，它的 SHA-256 是 `516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8`。
 
-上述命令固定安装入口的摘要，默认获取最新签名稳定版。下载本仓库的 `install.sh` 并核对摘要后，可运行 `sudo bash install.sh --check` 查询签名版本。首次安装可指定 `--port 28083`，固定本版用 `--version v0.2.4`。从 `vX.Y.Z-local.1` 可通过上述命令切换到签名频道。登录页与控制台顶栏均可切换中英文。旧 ARM 安装请使用新入口。
+## English
 
-**先看本机能否安装：** 下载最新的 `install.sh` 后运行 `bash install.sh --doctor`。诊断本身不联网、不安装、不需要 `sudo`；会显示发行版、CPU、正在运行的 systemd 版本、包管理器以及当前能否满足基础依赖。退出码 0 表示基础条件齐全，2 表示平台不兼容，3 表示仍有依赖要补。`--check` 是检查签名发行版本，不代表本机已通过安装预检。
+This repository holds the installation packages of Donghuang. For what it is and how to use it, see the [source repository](https://github.com/1994qrq/donghuang-host) and the [website](https://safe.anyroute.top/en/).
 
-**CentOS Linux 7 不受支持。** 它通常运行 systemd 219，而主服务使用的 `StateDirectory=` 需要 systemd 235 或更新版本。安装 `dnf`、把 `yum` 链接成 `dnf` 或退出 Conda 都不能解决。建议新建 Rocky Linux 9 或 Ubuntu 24.04 主机，在迁移业务时再安装防护；装在另一台机器不能代替对原主机的保护。在受支持的现代 RPM 系统上，只有缺依赖时才需要 `dnf` 或 `yum`；安装器不会添加软件源或替换系统 Python。使用 `yum` 补依赖不代表可以用它执行自动软件包修复。
+The latest version is [v0.2.5](https://github.com/1994qrq/donghuang-releases/releases/tag/v0.2.5). [What changed](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/docs/RELEASES.md)
 
-**第一次登录。** 安装成功会显示版本、回环地址、SSH 转发命令及完整管理密钥。把转发命令复制到**自己的电脑**运行，用平时 SSH 登录的账号和服务器地址，保持窗口打开；然后在自己电脑的浏览器打开输出的 `http://127.0.0.1:端口`。SSH 加密这段连接，不必开放新的公网端口。已在服务器设置 HTTPS 反代的用户也可以继续使用自己的域名。不要把管理密钥放在 URL 里。
+Install it in Bash on the server:
 
-登录后先看「总览」的采集状态，再到「资产漏洞 → 资产」确认监听服务。默认监测告警；不配置模型也能进行基础监测。首次资产和漏洞数据会在后台逐步出现。网站脚本写入、网站启动命令等检测需要系统日志接收审计记录。没有收到时运行 `sudo donghuang enable-audit`，它会先说明影响并询问；可能重启系统 journald。
+```bash
+(set -eu; f=$(mktemp); trap 'rm -f -- "$f"' EXIT; curl -qfsS --proto '=https' https://safe.anyroute.top/install.sh -o "$f"; echo "516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8  $f" | sha256sum -c -; if [ "$(id -u)" = 0 ]; then bash "$f"; else sudo bash "$f"; fi)
+```
 
-**设置 AI。** 打开「AI 助手 → 模型」，添加或编辑当前模型。在「推理等级」可读取服务商声明的选项、手填或探测；选服务商默认就不发送等级。支持 OpenAI Chat、OpenAI Responses 和 Anthropic Messages。探测报告参数是否被接口接受，不据此断言模型一定使用了相应推理能力。
+Open a second SSH session first and keep it open. The command checks the SHA-256 of the install script. The script checks the signature of the package and installs the latest release. It runs on amd64 and arm64 and needs systemd 235 or later, Python 3.10 or later and nftables. CentOS 7 does not work.
 
-**管理 IP 白名单。** 在「防护 → IP 白名单」添加或移除服务器实际看到的管理来源。名单内的 IP 仍会留下能被传感器识别的探测告警，但东皇钟不会封这个 IP，也不会对它应用入站端口的来源限制和限速。云安全组和应用鉴权各自生效。到「专业视图 → 原始告警 → 查看」可看「发现时处置」。看到「未能定位目标服务」时，请核对日志与监听资产的映射；要核查服务本身的漏洞，请到「资产漏洞 → 漏洞」。
+If you already have it, upgrade under “Version and updates” in the console or run `sudo donghuang update`.
 
-**日常管理。** 在服务器上运行 `sudo donghuang` 可见编号菜单，也可以直接执行：
+- No internet access, a specific version, checking the signature, upgrading, rolling back, removing: [installation guide](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/deploy/linux/README.md)
+- The console does not open, alerts are missing: [common problems](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/docs/OPERATIONS.md)
+- Systems it was tested on: [test records](COMPATIBILITY.md)
+- Questions: [Issues](https://github.com/1994qrq/donghuang-host/issues) · Security holes: [report privately](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/SECURITY.md)
 
-| 命令 | 用途 |
-|---|---|
-| `sudo donghuang status` | 运行状态、实际版本、地址和 SSH 命令 |
-| `sudo donghuang key` | 在交互终端显示完整管理密钥 |
-| `sudo donghuang reset-key` | 生成新密钥并显示；验证旧密钥失效 |
-| `sudo donghuang set-key` | 隐藏输入自选密钥（至少 32 个字符），再显示已生效的密钥 |
-| `sudo donghuang port 28083` | 先检查占用，再修改并验证端口；失败恢复原配置 |
-| `sudo donghuang update` | 下载并安装官方稳定版；同版本健康时不会重启 |
-| `sudo donghuang enable-audit` | 让系统日志接收审计记录，并确认东皇钟真的收到；执行前会先询问 |
+You can also take `install.sh` from this repository. Its SHA-256 is `516e70ef6de7a8780fb3f90302850f6be106f8a342147d73e95be05dc012b6d8`.
 
-无人值守安装不会把密钥写进安装日志。忘记密钥时登录服务器，运行 `sudo donghuang key` 即可。已有 `DONGHUANG_HOST_TOKEN` 环境覆盖时，查看以运行中服务为准，更换要在原环境配置中完成。改端口或更换密钥会短暂重启主服务；已开启独立观察或正在执行处置时，管理命令会拒绝中断它。若使用反代，改端口还要同步反代的上游和 Host，菜单不会替你改网站配置。
+## License
 
-**空间与更新。** 程序与管理命令在 `/usr/local/bin`，助手与版本在 `/usr/local/share/donghuang-host`，配置在 `/etc/donghuang`，主机私有数据在 `/var/lib/donghuang-host`。安装时只下载本机架构并清理临时目录。首次预检至少要求 `/var/tmp` 192 MiB、`/usr/local` 96 MiB、`/var/lib` 64 MiB 可用；升级还要按已有数据大小为备份预留空间。升级保留配置、密钥和处置记录，备份在 `/var/backups/donghuang/releases`。内存限制随主机容量选择，不需要额外的容器守护进程。
-
-从 v0.1.66 的控制台起，打开「版本与更新」，确认后台升级后就可以关闭页面。已有 AI 会话、巡检、扫描和修复会先完成；面板显示等待原因，条件满足后自动备份、安装。排队时可取消，开始备份或结束已授权的观察后不可取消。未勾选提前结束时，会等待连续观察自然结束。预约只适用于确认的版本和安装包，24 小时仍未开始会过期，不会强制安装；结果和备份位置仍在同一面板中。
-
-建议保留默认启用的 `donghuang-update-control.path` 和 `donghuang-update-control.timer`：任务完成时由路径事件唤醒助手，定时器每约 20 秒复查。手动停掉定时器后，连续操作可能错过一次唤醒而继续等待。
-
-同版文件损坏可重跑已下载的安装器并加 `--repair`；不会重新生成管理员密钥。上一次升级的本机回滚入口为 `sudo donghuang-update --rollback`，回滚后仍检查服务状态。它不等于撤销业务系统上的处置。常规卸载：在解压的已验证发行包中执行 `sudo bash uninstall.sh`，默认保留配置和证据。
-
-**回退前先看漏洞历史大小。** 从 v0.1.64 候选起，资源充足时单份漏洞历史可超过 48 MiB。v0.1.63 和更早的读取器不支持这样的历史；回滚会说明原因并保留当前版本。可用 `stat -c '%s 字节' /var/lib/donghuang-host/vulnerabilities/snapshot.json` 查看。需要恢复时，优先选支持当前历史的修正版；如必须回旧版，请先保全现有证据，在隔离环境验证升级前完整备份及业务记录后再安排恢复。不要删除快照凑到旧版上限。
-
-**适用环境。** x86_64 与 ARM64、systemd、nftables、Python ≥ 3.10。面向 Ubuntu 22.04/24.04、Debian 12/13、Alibaba Cloud Linux 3 及可获得相应依赖的 Rocky/Alma/RHEL/Anolis 等系统。能安装与某发行版所有漏洞数据均已覆盖是两件事；实测平台以发布页逐项列出的记录为准。32 位、Alpine/OpenRC 和普通容器不在支持范围。
+Project code is [AGPL-3.0-only](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/LICENSE). [Third-party components](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/THIRD_PARTY_NOTICES)

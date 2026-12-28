@@ -1,24 +1,26 @@
-# Linux · Compatibility / 安装兼容性
+# 测试记录 · Test records
+
+装之前运行 `bash install.sh --doctor`，它会说这台服务器能不能装。系统要求看[安装说明](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/deploy/linux/README.zh-CN.md#装之前先检查)。下面是每个版本实际测试过的系统。
+
+Run `bash install.sh --doctor` first. It tells you whether this server is supported. Requirements are in the [installation guide](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/deploy/linux/README.md#check-first). Below are the systems each version was really tested on.
+
+## v0.2.5
+
+在虚拟机里测试，都是 x86_64：Alibaba Cloud Linux 3（宝塔、nginx、PHP、WordPress）测过从 v0.2.4 升级、卸载、重装；Ubuntu 22.04 测过从 v0.2.4 升级、回滚到 v0.2.4、再升级、卸载、重装。arm64 的包只做了编译、内容和签名核对，没有启动测试。
+
+Tested in x86_64 virtual machines. Alibaba Cloud Linux 3 with BT panel, nginx, PHP and WordPress: upgrade from v0.2.4, removal, reinstallation. Ubuntu 22.04: upgrade from v0.2.4, rollback to v0.2.4, another upgrade, removal, reinstallation. The arm64 package was built and its contents and signature were checked. It was not started.
 
 ## v0.2.4
 
-[Platform requirements](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/README.md) · [系统要求与回滚](https://github.com/1994qrq/donghuang-host/blob/cd3371589ef40c5a3861011c98661eac7748db4f/deploy/linux/README.zh-CN.md)
-
-Linux amd64 and arm64. Build targets do not establish support for every kernel. Preflight with `bash install.sh --doctor`. For older releases, use the new installer and verify backup space and history limits first. Results below refer only to their labelled versions.
-
-支持构建 Linux amd64 和 arm64。请先运行 `bash install.sh --doctor` 检查实际环境。旧版升级请使用新版入口，核对备份空间与历史记录容量。以下为对应旧版本的历史实测记录。
-
-Tested for v0.2.3 in isolated virtual machines: Ubuntu 24.04 (4 GB), Ubuntu 22.04 (1 GB) and Debian 12 (2 GB) on x86_64, and Debian 12 on emulated arm64. The x86_64 upgrade from v0.2.2 was rolled back with the newer state kept and then repeated. On Ubuntu 24.04 the journal does not receive audit records until `sudo donghuang enable-audit` is run.
-
-v0.2.3 在隔离虚拟机中测试过：x86_64 上的 Ubuntu 24.04（4 GB）、Ubuntu 22.04（1 GB）、Debian 12（2 GB），以及模拟 arm64 的 Debian 12。在 x86_64 上从 v0.2.2 升级后，保留新状态回滚，再次升级。Ubuntu 24.04 的系统日志默认不接收审计记录，运行 `sudo donghuang enable-audit` 后才会接收。
+v0.2.4 在隔离虚拟机中测试过：装有宝塔面板（nginx、MySQL、PHP 与 WordPress）的阿里云 Linux 3，x86_64 上的 Ubuntu 22.04（1 GB）、Ubuntu 24.04（4 GB）、Debian 12（2 GB）。从 v0.2.3 升级后，保留新状态回滚，再次升级。在阿里云 Linux 3 上还测试了完整卸载、重新安装，以及卸载后立即安装。arm64 包为交叉构建并核对了包内容与签名，本版本未在 ARM64 机器上启动测试。
 
 Tested for v0.2.4 in isolated virtual machines: Alibaba Cloud Linux 3 with BT Panel (nginx, MySQL, PHP and WordPress), Ubuntu 22.04 (1 GB), Ubuntu 24.04 (4 GB) and Debian 12 (2 GB) on x86_64. The upgrade from v0.2.3 was rolled back with the newer state kept and then repeated. On Alibaba Cloud Linux 3 a full uninstall, a fresh install and an install immediately after uninstall were also tested. The arm64 package was cross-built and its contents and signature were verified; it was not started on an ARM64 machine for this version.
 
-v0.2.4 在隔离虚拟机中测试过：装有宝塔面板（nginx、MySQL、PHP 与 WordPress）的阿里云 Linux 3，x86_64 上的 Ubuntu 22.04（1 GB）、Ubuntu 24.04（4 GB）、Debian 12（2 GB）。从 v0.2.3 升级后，保留新状态回滚，再次升级。在阿里云 Linux 3 上还测试了完整卸载、重新安装，以及卸载后立即安装。arm64 包为交叉构建并核对了包内容与签名，本版本未在 ARM64 机器上启动测试。
+## v0.2.3
 
-The audit helper checks scoped IPv4 and IPv6 rules on the running kernel. A rejected or incomplete pair falls back to broad coverage where available. Check Unix socket volume and audit loss.
+v0.2.3 在隔离虚拟机中测试过：x86_64 上的 Ubuntu 24.04（4 GB）、Ubuntu 22.04（1 GB）、Debian 12（2 GB），以及模拟 arm64 的 Debian 12。在 x86_64 上从 v0.2.2 升级后，保留新状态回滚，再次升级。Ubuntu 24.04 的系统日志默认不接收审计记录，运行 `sudo donghuang enable-audit` 后才会接收。
 
-审计助手在当前内核核对 IPv4、IPv6 限定规则。不能完整装载或回读时尝试恢复宽规则，请检查 Unix socket 记录量和审计丢失数。
+Tested for v0.2.3 in isolated virtual machines: Ubuntu 24.04 (4 GB), Ubuntu 22.04 (1 GB) and Debian 12 (2 GB) on x86_64, and Debian 12 on emulated arm64. The x86_64 upgrade from v0.2.2 was rolled back with the newer state kept and then repeated. On Ubuntu 24.04 the journal does not receive audit records until `sudo donghuang enable-audit` is run.
 
 ## v0.1.67：签名包安装、升级和旧告警保留
 
