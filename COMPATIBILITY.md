@@ -1,8 +1,14 @@
 # 测试记录 · Test records
 
-装之前运行 `bash install.sh --doctor`，它会说这台服务器能不能装。系统要求看[安装说明](https://github.com/1994qrq/donghuang-host/blob/d63d89c761f5c0f5eee97a3dd76976a5734f7181/deploy/linux/README.zh-CN.md#装之前先检查)。下面是每个版本实际测试过的系统。
+装之前运行 `bash install.sh --doctor`，它会说这台服务器能不能装。系统要求看[安装说明](https://github.com/1994qrq/donghuang-host/blob/e2870a33c6977d9967a8dceec6a175721627f255/deploy/linux/README.zh-CN.md#装之前先检查)。下面是每个版本实际测试过的系统。
 
-Run `bash install.sh --doctor` first. It tells you whether this server is supported. Requirements are in the [installation guide](https://github.com/1994qrq/donghuang-host/blob/d63d89c761f5c0f5eee97a3dd76976a5734f7181/deploy/linux/README.md#check-first). Below are the systems each version was really tested on.
+Run `bash install.sh --doctor` first. It tells you whether this server is supported. Requirements are in the [installation guide](https://github.com/1994qrq/donghuang-host/blob/e2870a33c6977d9967a8dceec6a175721627f255/deploy/linux/README.md#check-first). Below are the systems each version was really tested on.
+
+## v0.2.8
+
+只改了 Linux 下的更新助手和控制台页面，程序主体与 v0.2.7 相同。这一版没有在虚拟机上运行；下载进度显示、检查期间隐藏旧报错由自动测试核对。arm64 的包只做了编译、内容和签名核对，没有启动测试。
+
+Only the Linux updater helper and the console page changed; the host program itself is the same as in v0.2.7. This version was not run in a virtual machine; the download progress display and hiding the old error during a check are covered by automated tests. The arm64 package was built and its contents and signature checked, but not started.
 
 ## v0.2.7
 
