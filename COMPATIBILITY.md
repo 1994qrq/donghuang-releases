@@ -1,8 +1,14 @@
 # 测试记录 · Test records
 
-装之前运行 `bash install.sh --doctor`，它会说这台服务器能不能装。系统要求看[安装说明](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/deploy/linux/README.zh-CN.md#装之前先检查)。下面是每个版本实际测试过的系统。
+装之前运行 `bash install.sh --doctor`，它会说这台服务器能不能装。系统要求看[安装说明](https://github.com/1994qrq/donghuang-host/blob/54cad7a6fc6f8a0f089591d42e46c656fc130019/deploy/linux/README.zh-CN.md#装之前先检查)。下面是每个版本实际测试过的系统。
 
-Run `bash install.sh --doctor` first. It tells you whether this server is supported. Requirements are in the [installation guide](https://github.com/1994qrq/donghuang-host/blob/5807739fe751216213a3714b28a8fecf4f24109e/deploy/linux/README.md#check-first). Below are the systems each version was really tested on.
+Run `bash install.sh --doctor` first. It tells you whether this server is supported. Requirements are in the [installation guide](https://github.com/1994qrq/donghuang-host/blob/54cad7a6fc6f8a0f089591d42e46c656fc130019/deploy/linux/README.md#check-first). Below are the systems each version was really tested on.
+
+## v0.2.6
+
+在虚拟机里测试，都是 x86_64：Ubuntu 24.04 全新安装，从浏览器通过安全入口打开控制台、换安全入口、开关公网访问；Alibaba Cloud Linux 3（宝塔、nginx、PHP 7.4）从 v0.2.5 升级，再卸载、全新安装，确认审计自动接上、防火墙放行 18083、可以浏览器访问。arm64 的包只做了编译、内容和签名核对，没有启动测试。
+
+Tested in x86_64 virtual machines. Ubuntu 24.04: fresh installation, the console opened in a browser through the entrance, the entrance changed, browser access switched off and on. Alibaba Cloud Linux 3 with BT panel, nginx and PHP 7.4: upgrade from v0.2.5, removal, fresh installation; auditing was connected and port 18083 opened in the firewall by the installer, and the console answered in a browser. The arm64 package was built and its contents and signature checked, but not started.
 
 ## v0.2.5
 
