@@ -1,8 +1,14 @@
 # 测试记录 · Test records
 
-装之前运行 `bash install.sh --doctor`，它会说这台服务器能不能装。系统要求看[安装说明](https://github.com/1994qrq/donghuang-host/blob/54cad7a6fc6f8a0f089591d42e46c656fc130019/deploy/linux/README.zh-CN.md#装之前先检查)。下面是每个版本实际测试过的系统。
+装之前运行 `bash install.sh --doctor`，它会说这台服务器能不能装。系统要求看[安装说明](https://github.com/1994qrq/donghuang-host/blob/d63d89c761f5c0f5eee97a3dd76976a5734f7181/deploy/linux/README.zh-CN.md#装之前先检查)。下面是每个版本实际测试过的系统。
 
-Run `bash install.sh --doctor` first. It tells you whether this server is supported. Requirements are in the [installation guide](https://github.com/1994qrq/donghuang-host/blob/54cad7a6fc6f8a0f089591d42e46c656fc130019/deploy/linux/README.md#check-first). Below are the systems each version was really tested on.
+Run `bash install.sh --doctor` first. It tells you whether this server is supported. Requirements are in the [installation guide](https://github.com/1994qrq/donghuang-host/blob/d63d89c761f5c0f5eee97a3dd76976a5734f7181/deploy/linux/README.md#check-first). Below are the systems each version was really tested on.
+
+## v0.2.7
+
+在虚拟机里测试，都是 x86_64：Ubuntu 24.04 从 v0.2.6 升级，升级后 `doctor` 显示没有需要处理的事；首页攻击列表和软件包脚本、被替换程序不再报警的逻辑由自动测试核对。arm64 的包只做了编译、内容和签名核对，没有启动测试。
+
+Tested in x86_64 virtual machines: Ubuntu 24.04 upgraded from v0.2.6, after which `doctor` reported nothing needing attention; the list of attacks on the home page and the rules that keep package scripts and replaced programs from raising alerts are covered by automated tests. The arm64 package was built and its contents and signature checked, but not started.
 
 ## v0.2.6
 
